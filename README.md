@@ -22,7 +22,7 @@ A Python and PyQt6 desktop hardware-monitoring project with system metrics, perf
 The repository contains tests under `tests/`, but desktop rendering, sensors, and
 NVIDIA-specific metrics depend on the operating system, permissions, and installed drivers.
 Do not assume all monitors or export formats work on every machine without testing.
-There is currently no confirmed multi-platform CI matrix.
+CI installs dependencies and tests the monitoring backend on Windows and Linux. A Windows offscreen Qt smoke test verifies startup and shutdown; it does not certify physical sensor readings.
 
 ## Windows 11: exact clean-clone setup (PowerShell)
 
@@ -60,7 +60,7 @@ Alternatively, after cloning, use `powershell.exe -NoProfile -ExecutionPolicy By
 
 **No virtual environment activation is needed:** explicitly calling `.\.venv\Scripts\python.exe` guarantees the correct interpreter.
 
-**Verification scope:** automated Linux/Python 3.11 tests run in GitHub Actions. Sensor readings, GUI rendering, driver support, and exact sensor access still require manual testing on your Windows machine. If a dependency refuses to install with Python 3.14, use Python 3.11 by installing `winget install Python.Python.3.11`, then create a new environment in a different folder rather than overwriting existing environments. On a clean clone you can replace the venv creation command with `py -3.11 -m venv .venv`.
+**Verification scope:** automated Windows and Linux/Python 3.11 tests run in GitHub Actions, including a Windows offscreen desktop launch check. Sensor readings, GUI rendering, driver support, and exact sensor access still require manual testing on your Windows machine. If a dependency refuses to install with Python 3.14, use Python 3.11 by installing `winget install Python.Python.3.11`, then create a new environment in a different folder rather than overwriting existing environments. On a clean clone you can replace the venv creation command with `py -3.11 -m venv .venv`.
 
 ## Legacy setup notes
 
@@ -78,7 +78,7 @@ powershell.exe -ExecutionPolicy Bypass -File .\dev_setup.ps1
 # Windows (Command Prompt)
 .\launch.bat
 
-# Linux/macOS (experimental; not CI-verified)
+# Linux/macOS (Linux backend CI-verified; desktop and macOS experimental)
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
